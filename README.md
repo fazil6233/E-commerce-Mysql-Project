@@ -1,6 +1,6 @@
 #**🛒 E-Commerce Database Management System**
 
-##A relational database design for an online marketplace, built with MySQL.
+
 
 ##**📖 Overview**
 This project is a relational database for an e-commerce platform where customers place orders for products listed by sellers, and pay through multiple payment methods. It covers the full order lifecycle: from customer registration and product listing, through order placement, to payment and delivery tracking.
