@@ -2,13 +2,13 @@
 
 
 
-##**📖 Overview**
+##  Overview
 
  This project is a relational database for an e-commerce platform where customers place orders for products listed by sellers, and pay through multiple payment methods. It covers the full order lifecycle: from customer registration and product listing, through order placement, to payment and delivery tracking.
 
 The database is normalized, uses primary and foreign keys to maintain data integrity, and comes pre-loaded with sample data (10 records per table) so queries can be tested right away.
 
-##**Database Schema**
+## Database Schema
 
 |Table	|        Description|
 |---|---|
@@ -19,7 +19,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 |order_items	|  Line items of each order (product, quantity, unit price, subtotal)|
 |payment	|      Payment details per order (method, amount, status, transaction ID)|
 
-##**Relationships**
+## Relationships
 
 - One customer → many orders
 - One seller → many products
@@ -27,7 +27,8 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 - One product → many order items
 - One order → one or more payments
 
-##**Key Objectives**
+## Key Objectives
+
 - Design a normalized relational schema for an e-commerce system
 - Enforce data integrity using primary keys, foreign keys, NOT NULL, and UNIQUE constraints
 - Track the complete order lifecycle (Pending → Shipped → Delivered / Cancelled)
@@ -35,7 +36,8 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 - Manage product inventory and seller listings
 - Provide sample data to practice SQL queries such as joins, aggregations, and filtering
 
-##**🛠️ Tools & Technologies Used**
+## Tools & Technologies Used
+
 |**Category**|	  **Tool**|
 |---|---|
 |Database	|        MySQL|
@@ -43,7 +45,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 |Client/IDE	  |    MySQL Workbench / MySQL CLI|
 |Version Control |	Git & GitHub|
 
-##**🗄️ Database Design**
+## Database Design
 
 **1. Customer Table**   
 |Column	|Type	|Description|
