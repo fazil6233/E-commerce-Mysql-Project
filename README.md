@@ -109,6 +109,21 @@ created_at|	TIMESTAMP|	Product listing time (default: current timestamp)|
 |payment_status	|VARCHAR(30)	|Payment status – Success, Pending, Failed (default: Pending)|
 |transaction_id	|VARCHAR(100)|	Unique transaction reference (UNIQUE)|
 
+## SQL QUERIES AND OUTPUT
+
+### Q1.  Display the total number of customers registered on each date.
+
+Query:
+SELECT DATE(created_at) AS registration_date, COUNT(customer_id) AS total_customers FROM customer GROUP BY DATE(created_at);
+
+<img src="images/Q1.png" alt="Q1" width="250"/> &nbsp;
+
+---
+
+
+
+
+
 
 
 
