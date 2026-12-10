@@ -47,7 +47,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 
 ## Database Design
 
-** 1. Customer Table**   
+## **1. Customer Table**   
 |Column	|Type	|Description|
 |---|---|---|
 |customer_id	|INT|	Primary Key – Unique customer identifier|
