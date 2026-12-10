@@ -120,6 +120,16 @@ SELECT DATE(created_at) AS registration_date, COUNT(customer_id) AS total_custom
 
 ---
 
+### Q2.  Find the total number of products listed by each seller.
+
+Query:
+SELECT s.seller_id,s.seller_name,COUNT(p.product_id) AS total_products FROM seller s LEFT JOIN product p ON s.seller_id = p.seller_id GROUP BY s.seller_id, s.seller_name;
+
+<img src="images/q2.png" alt="Q2" width="250" height='400'/> &nbsp;
+
+---
+
+
 
 
 
