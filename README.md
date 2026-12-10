@@ -47,7 +47,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 
 ## Database Design
 
-**1. Customer Table**   
+** 1. Customer Table**   
 |Column	|Type	|Description|
 |---|---|---|
 |customer_id	|INT|	Primary Key – Unique customer identifier|
@@ -57,7 +57,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 |address|	VARCHAR(255)	|Customer's address|
 |created_at	|TIMESTAMP|	Account creation time (default: current timestamp)|
 
-##**2. Seller Table**    
+## **2. Seller Table**    
 |Column|	Type|	Description|
 |---|---|---|
 |seller_id|	INT	|Primary Key – Unique seller identifier|
@@ -67,7 +67,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 |business_address|	VARCHAR(255)|	Seller's business location|
 |created_at	|TIMESTAMP	|Seller registration time (default: current timestamp)|
 
-##**3. Orders Table**   
+## **3. Orders Table**   
 |Column|	Type|	Description|
 |---|---|---|
 |order_id	|INT|	Primary Key – Unique order identifier|
@@ -77,7 +77,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 |order_status|	VARCHAR(30)|	Order status – Pending, Shipped, Delivered, Cancelled (default: Pending)|
 |shipping_address|	VARCHAR(255)|	Delivery address for the order|
 
-##**4. Product Table**   
+## **4. Product Table**   
 |Column	|Type|	Description|
 |---|---|---|
 |product_id|	INT|	Primary Key – Unique product identifier|
@@ -88,7 +88,7 @@ The database is normalized, uses primary and foreign keys to maintain data integ
 |stock_quantity|	INT	|Available stock (default: 0)|
 created_at|	TIMESTAMP|	Product listing time (default: current timestamp)|
 
-##**5. Order_Items Table**    
+## **5. Order_Items Table**    
 |Column	|Type|	Description|
 |---|---|---|
 |order_item_id|	INT|	Primary Key – Unique order item identifier|
@@ -98,7 +98,7 @@ created_at|	TIMESTAMP|	Product listing time (default: current timestamp)|
 |unit_price|	DECIMAL(10,2)	|Price per unit at the time of order (NOT NULL)|
 |subtotal	|DECIMAL(10,2)	|quantity × unit_price (NOT NULL)|
 
-##**6. Payment Table**   
+## **6. Payment Table**   
 |Column|	Type|	Description|
 |---|---|---|
 |payment_id|	INT|	Primary Key – Unique payment identifier|
@@ -291,8 +291,139 @@ SELECT s.seller_name, p.product_name, oi.order_id, oi.quantity FROM seller s JOI
 
 ---
 
+### Q21.         Find products whose price is greater than the average price of all products.
 
+Query:
+SELECT product_id, product_name, price FROM product WHERE price > (SELECT AVG(price) FROM product);
 
+<img src="images/q21.png" alt="Q21" width="250" height='400'/> &nbsp;
+
+---
+
+### Q22.          Find customers who have placed at least one order.
+
+Query:
+SELECT customer_id, customer_name FROM customer WHERE customer_id IN (SELECT customer_id FROM orders);
+
+<img src="images/q22.png" alt="Q22" width="250" height='400'/> &nbsp;
+
+---
+
+### Q23.         Find products whose price is greater than the price of every product supplied by a specified seller.
+
+Query:
+SELECT product_id, product_name, price, seller_id FROM product WHERE price > ALL (SELECT price FROM product WHERE seller_id = 1);
+
+<img src="images/q23.png" alt="Q23" width="250" height='400'/> &nbsp;
+
+---
+
+### Q24.        Display customers who have placed more orders than the average number of orders per customer.
+
+Query:
+SELECT c.customer_id, c.customer_name, COUNT(o.order_id) AS total_orders FROM customer c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.customer_name HAVING COUNT(o.order_id) > (SELECT AVG(order_count) FROM (SELECT COUNT(order_id) AS order_count FROM orders GROUP BY customer_id) AS t);
+
+<img src="images/q24.png" alt="Q24" width="250" height='400'/> &nbsp;
+
+---
+
+### Q25.        Find sellers who sell at least one product priced higher than the overall average product price
+
+Query:
+SELECT seller_id, seller_name FROM seller WHERE seller_id IN (SELECT seller_id FROM product WHERE price > (SELECT AVG(price) FROM product));
+
+<img src="images/q25.png" alt="Q25" width="250" height='400'/> &nbsp;
+
+---
+
+### Q26.        Find the customer who placed the highest-value order.
+
+Query:
+SELECT c.customer_id, c.customer_name, o.order_id, o.total_amount FROM customer c JOIN orders o ON c.customer_id = o.customer_id WHERE o.total_amount = (SELECT MAX(total_amount) FROM orders);
+
+<img src="images/q26.png" alt="Q26" width="250" height='400'/> &nbsp;
+
+---
+
+### Q27.         Display products that have never been ordered
+
+Query:
+SELECT p.product_id, p.product_name FROM product p WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = p.product_id);
+
+<img src="images/q27.png" alt="Q27" width="250" height='400'/> &nbsp;
+
+---
+
+### Q28.         Find orders whose total amount is greater than the average order amount.
+
+Query:
+SELECT order_id, customer_id, total_amount FROM orders WHERE total_amount > (SELECT AVG(total_amount) FROM orders);
+
+<img src="images/q28.png" alt="Q28" width="250" height='400'/> &nbsp;
+
+---
+
+### Q29.        Find customers whose total order spending is greater than the average total spending per customer.
+
+Query:
+SELECT c.customer_id, c.customer_name, SUM(o.total_amount) AS total_spent FROM customer c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.customer_name HAVING SUM(o.total_amount) > (SELECT AVG(customer_total) FROM (SELECT SUM(total_amount) AS customer_total FROM orders GROUP BY customer_id) AS t);
+
+<img src="images/q29.png" alt="Q29" width="250" height='400'/> &nbsp;
+
+---
+
+### Q30.        Find the second-highest-priced product using a subquery.
+
+Query:
+SELECT product_id, product_name, price FROM product WHERE price = (SELECT MAX(price) FROM product WHERE price < (SELECT MAX(price) FROM product));
+
+<img src="images/q30.png" alt="Q30" width="250" height='400'/> &nbsp;
+
+---
+
+## Advantages
+
+- Data integrity: Primary keys, foreign keys, and UNIQUE / NOT NULL constraints prevent duplicate, orphaned, or invalid records.
+- Organized structure: Separate tables for customers, sellers, products, orders, order items, and payments reduce data redundancy.
+- Complete order tracking: Order status and payment status can be monitored from placement to delivery.
+- Multiple payment methods: Supports UPI, credit card, debit card, and cash payments.
+- Seller and inventory management: Each product is linked to a seller and has stock tracking.
+- Easy to query: Well-defined relationships make joins, reports, and analytics simple.
+- Ready-to-use sample data: Pre-loaded records let you test queries immediately.
+
+---
+
+## Limitations
+
+- Addresses are stored as plain text, with no separate address table for multiple addresses per customer.
+- No authentication layer: there are no user login, password, or role management tables.
+- No product categories, reviews, ratings, or discount/coupon support.
+- Order status and payment status are stored as plain VARCHAR values, so invalid values are not blocked at the database level.
+- No indexes beyond keys, so performance on very large datasets may suffer.
+- No triggers or stored procedures, so stock updates and order totals must be handled manually.
+- Customer and seller IDs are entered manually instead of using AUTO_INCREMENT.
+- No support for product variants such as size or color.
+
+---
+
+## Future Scope
+
+- Add product categories, reviews, and ratings tables.
+- Add a cart and wishlist module.
+- Support discounts, coupons, and offers.
+- Add multiple shipping addresses per customer and a delivery/shipment tracking table.
+- Use AUTO_INCREMENT IDs and ENUM or check constraints for statuses.
+- Implement triggers to automatically reduce stock and calculate order totals.
+- Create stored procedures and views for common reports such as monthly sales and top products.
+- Add indexes to improve query performance at scale.
+- Build a front-end or backend application (e.g. Java, Python, or Node.js) on top of the database.
+- Add secure user authentication and role-based access.
+
+---
+
+## Conclusion
+
+The E-Commerce Database Management System provides a solid, well-structured foundation for managing customers, sellers, products, orders, and payments in an online marketplace. By using proper relationships and constraints, it keeps data consistent while supporting the full order and payment lifecycle. Although it is intentionally simple, it can be extended with features such as categories, reviews, coupons, and automation through triggers, making it a strong base for both learning SQL and building a complete e-commerce application.
 
 
 
