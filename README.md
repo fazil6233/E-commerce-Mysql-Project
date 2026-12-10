@@ -246,6 +246,51 @@ SELECT p.product_name, oi.quantity, oi.unit_price, oi.subtotal FROM order_items 
 
 ---
 
+### Q16.        Display customer names, product names, and quantities of products they purchased.
+
+Query:
+SELECT c.customer_name, p.product_name, oi.quantity FROM customer c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN product p ON oi.product_id = p.product_id;
+
+<img src="images/q16.png" alt="Q16" width="250" height='400'/> &nbsp;
+
+---
+
+### Q17.       Display seller names along with the products they sell.
+
+Query:
+SELECT s.seller_name, p.product_name FROM seller s JOIN product p ON s.seller_id = p.seller_id;
+
+<img src="images/q17.png" alt="Q17" width="250" height='400'/> &nbsp;
+
+---
+
+### Q18.       Display customer names, order IDs, product names, and payment statuses.
+
+Query:
+SELECT c.customer_name, o.order_id, p.product_name, pay.payment_status FROM customer c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN product p ON oi.product_id = p.product_id JOIN payment pay ON o.order_id = pay.order_id;
+
+<img src="images/q18.png" alt="Q18" width="250" height='400'/> &nbsp;
+
+---
+
+### Q19.       Display all customers along with their orders, including customers who have not placed any orders
+
+Query:
+SELECT c.customer_id, c.customer_name, o.order_id, o.order_date, o.total_amount FROM customer c LEFT JOIN orders o ON c.customer_id = o.customer_id;
+
+<img src="images/q19.png" alt="Q19" width="250" height='400'/> &nbsp;
+
+---
+
+### Q20.        Display seller names, product names, order IDs, and quantities sold
+
+Query:
+SELECT s.seller_name, p.product_name, oi.order_id, oi.quantity FROM seller s JOIN product p ON s.seller_id = p.seller_id JOIN order_items oi ON p.product_id = oi.product_id;
+
+<img src="images/q20.png" alt="Q20" width="250" height='400'/> &nbsp;
+
+---
+
 
 
 
